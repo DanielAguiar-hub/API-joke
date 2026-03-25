@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <title>CodeConnect</title>
+</head>
+
+<body>
+
+    <!-- ==========================================
+         ASIDE = Barra Lateral (menu do lado esquerdo)
+         O JS NÃO mexe muito aqui — é só visual
+         ========================================== -->
+    <aside class="sidebar">
+        <img src="./img/Logo.svg" alt="Logo CodeConnect" class="logo">
+        <nav>
+            <ul class="lista-links">
+                <li>
+                    <a href="#" class="link-destaque" id="btn-publicar">Publicar</a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- ==========================================
+         MAIN = Conteúdo Principal (lado direito)
+         O JS vai MEXER MUITO aqui!
+         ========================================== -->
+    <main class="conteudo-principal">
+
+        <!-- Barra de busca -->
+        <div class="container-busca">
+            <input type="text" id="campo-busca" class="campo-busca" placeholder="Buscar publicação...">
+            <button id="btn-buscar" class="btn-buscar">Buscar</button>
+        </div>
+
+        <!-- ==========================================
+             AQUI é onde o JS vai INSERIR os cards!
+             Por enquanto tem cards estáticos de exemplo.
+             Depois o JS vai buscar dados e criar cards
+             dinamicamente usando createElement.
+             ========================================== -->
+        <section class="secao-posts">
+            <h2 class="titulo-secao">Publicações</h2>
+
+            <div id="lista-posts" class="lista-posts">
+
+                <!-- CARD DE EXEMPLO 1 (depois o JS cria esses) -->
+                <article class="card-post">
+                    <div class="card-header">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Monica" alt="Avatar" class="avatar">
+                        <div class="card-info">
+                            <strong class="nome-autor">Mônica Hillman</strong>
+                            <span class="tempo-post">há 2 horas</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="descricao-post">Como usar async/await para buscar dados de uma API:</p>
+                        <pre class="bloco-codigo"><code>async function buscarDados() {
+    const resposta = await fetch('https://api.exemplo.com/dados');
+    const dados = await resposta.json();
+    console.log(dados);
+}</code></pre>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn-curtir" data-curtido="false">
+                            ♡ <span class="contagem-curtidas">12</span>
+                        </button>
+                        <button class="btn-comentar">
+                            💬 <span class="contagem-comentarios">3</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- CARD DE EXEMPLO 2 -->
+                <article class="card-post">
+                    <div class="card-header">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Daniel" alt="Avatar" class="avatar">
+                        <div class="card-info">
+                            <strong class="nome-autor">Daniel Aguiar</strong>
+                            <span class="tempo-post">há 5 horas</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="descricao-post">Criando uma Promise do zero:</p>
+                        <pre class="bloco-codigo"><code>const minhaPromise = new Promise((resolve, reject) => {
+    const sucesso = true;
+    if (sucesso) {
+        resolve("Deu certo!");
+    } else {
+        reject("Deu erro!");
+    }
+});</code></pre>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn-curtir" data-curtido="false">
+                            ♡ <span class="contagem-curtidas">8</span>
+                        </button>
+                        <button class="btn-comentar">
+                            💬 <span class="contagem-comentarios">1</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- CARD DE EXEMPLO 3 -->
+                <article class="card-post">
+                    <div class="card-header">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Lucas" alt="Avatar" class="avatar">
+                        <div class="card-info">
+                            <strong class="nome-autor">Lucas Silva</strong>
+                            <span class="tempo-post">há 1 dia</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="descricao-post">Tratando erros com try/catch em funções assíncronas:</p>
+                        <pre class="bloco-codigo"><code>async function carregarUsuarios() {
+    try {
+        const resposta = await fetch('/api/usuarios');
+        const usuarios = await resposta.json();
+        return usuarios;
+    } catch (erro) {
+        console.error("Falha ao carregar:", erro);
+    }
+}</code></pre>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn-curtir" data-curtido="true">
+                            ♥ <span class="contagem-curtidas">25</span>
+                        </button>
+                        <button class="btn-comentar">
+                            💬 <span class="contagem-comentarios">7</span>
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

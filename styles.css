@@ -1,0 +1,277 @@
+/* ============================================
+   CSS do CodeConnect
+   Daniel: NÃO precisa decorar nada aqui.
+   Só precisa saber:
+   1. Nomes das classes (pra usar no JS)
+   2. Como seletores funcionam (. = classe, # = id)
+   ============================================ */
+
+/* === RESET BÁSICO === */
+/* Remove margens e paddings padrão do navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* === CONFIGURAÇÃO GERAL === */
+body {
+    font-family: 'Prompt', sans-serif;
+    background-color: #0D1117;
+    color: #E6EDF3;
+    display: flex;              /* Coloca aside e main LADO A LADO */
+    min-height: 100vh;          /* Ocupa a tela toda */
+}
+
+/* === BARRA LATERAL (ASIDE) === */
+.sidebar {
+    width: 260px;
+    background-color: #161B22;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;     /* Empilha itens de CIMA pra BAIXO */
+    align-items: center;
+    border-right: 1px solid #30363D;
+    position: fixed;            /* Fica fixa enquanto rola a página */
+    height: 100vh;
+    top: 0;
+    left: 0;
+}
+
+.logo {
+    width: 180px;
+    margin-bottom: 40px;
+}
+
+.lista-links {
+    list-style: none;           /* Remove as bolinhas da lista */
+    width: 100%;
+}
+
+.lista-links li {
+    width: 100%;
+}
+
+.link-destaque {
+    display: block;
+    background: linear-gradient(135deg, #7B61FF, #5B3FD4);
+    color: #FFFFFF;
+    text-decoration: none;      /* Remove o sublinhado do link */
+    padding: 14px 24px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;  /* Animação suave ao passar o mouse */
+}
+
+.link-destaque:hover {
+    background: linear-gradient(135deg, #9581FF, #7B61FF);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(123, 97, 255, 0.4);
+}
+
+/* === CONTEÚDO PRINCIPAL (MAIN) === */
+.conteudo-principal {
+    flex: 1;                    /* Ocupa todo o espaço restante */
+    margin-left: 260px;         /* Empurra pra direita (tamanho da sidebar) */
+    padding: 32px 40px;
+    max-width: 900px;
+}
+
+/* === BARRA DE BUSCA === */
+.container-busca {
+    display: flex;
+    gap: 12px;                  /* Espaço entre o input e o botão */
+    margin-bottom: 32px;
+}
+
+.campo-busca {
+    flex: 1;
+    background-color: #161B22;
+    border: 1px solid #30363D;
+    border-radius: 12px;
+    padding: 14px 20px;
+    color: #E6EDF3;
+    font-family: 'Prompt', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.campo-busca:focus {
+    border-color: #7B61FF;
+}
+
+.campo-busca::placeholder {
+    color: #6E7681;
+}
+
+.btn-buscar {
+    background: linear-gradient(135deg, #7B61FF, #5B3FD4);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-family: 'Prompt', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-buscar:hover {
+    background: linear-gradient(135deg, #9581FF, #7B61FF);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(123, 97, 255, 0.4);
+}
+
+/* === SEÇÃO DE POSTS === */
+.titulo-secao {
+    font-size: 22px;
+    font-weight: 700;
+    color: #E6EDF3;
+    margin-bottom: 24px;
+}
+
+.lista-posts {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;                  /* Espaço entre os cards */
+}
+
+/* === CARD DE POST === */
+/* Daniel: cada post na tela é um desses cards.
+   O JS vai CRIAR esses cards dinamicamente! */
+.card-post {
+    background-color: #161B22;
+    border: 1px solid #30363D;
+    border-radius: 16px;
+    padding: 24px;
+    transition: all 0.3s ease;
+}
+
+.card-post:hover {
+    border-color: #7B61FF;
+    box-shadow: 0 4px 20px rgba(123, 97, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Header do card: avatar + nome + tempo */
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;         /* Faz a imagem ficar redonda */
+    background-color: #21262D;
+    border: 2px solid #30363D;
+}
+
+.card-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.nome-autor {
+    font-size: 15px;
+    color: #E6EDF3;
+}
+
+.tempo-post {
+    font-size: 12px;
+    color: #6E7681;
+}
+
+/* Body do card: descrição + código */
+.descricao-post {
+    font-size: 14px;
+    color: #B1BAC4;
+    margin-bottom: 14px;
+    line-height: 1.5;
+}
+
+.bloco-codigo {
+    background-color: #0D1117;
+    border: 1px solid #30363D;
+    border-radius: 10px;
+    padding: 18px;
+    overflow-x: auto;           /* Scroll horizontal se o código for grande */
+}
+
+.bloco-codigo code {
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: #7EE787;             /* Verde estilo terminal */
+    line-height: 1.6;
+    white-space: pre;
+}
+
+/* Footer do card: botões de curtir e comentar */
+.card-footer {
+    display: flex;
+    gap: 16px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #21262D;
+}
+
+.btn-curtir,
+.btn-comentar {
+    background: none;
+    border: 1px solid #30363D;
+    border-radius: 8px;
+    padding: 8px 16px;
+    color: #B1BAC4;
+    font-family: 'Prompt', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-curtir:hover {
+    border-color: #F85149;
+    color: #F85149;
+    background-color: rgba(248, 81, 73, 0.1);
+}
+
+.btn-curtir[data-curtido="true"] {
+    border-color: #F85149;
+    color: #F85149;
+}
+
+.btn-comentar:hover {
+    border-color: #7B61FF;
+    color: #7B61FF;
+    background-color: rgba(123, 97, 255, 0.1);
+}
+
+/* === RESPONSIVO === */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 16px 24px;
+    }
+
+    .logo {
+        width: 140px;
+        margin-bottom: 0;
+    }
+
+    .conteudo-principal {
+        margin-left: 0;
+        padding: 20px 16px;
+    }
+}
